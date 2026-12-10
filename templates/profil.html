@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ m.nama }} · Profil{% endblock %}
+{% block content %}
+{% if not own %}
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-outline-secondary mb-3">← Kembali</a>
+{% endif %}
+<div class="card">
+  <div class="card-body p-4">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <div class="avatar">{{ m.nama.split()[0][0] }}{{ m.nama.split()[-1][0] }}</div>
+      <div>
+        <h4 class="mb-0">{{ m.nama }}</h4>
+        <div class="text-muted">{{ m.nim }} · {{ m.prodi }}</div>
+        <div class="mt-1"><span class="badge bg-primary">Angkatan {{ m.angkatan }}</span>
+          <span class="badge bg-secondary">Semester {{ m.semester }}</span>
+          <span class="badge bg-success">IPK {{ "%.2f"|format(m.ipk) }}</span></div>
+      </div>
+    </div>
+    <p class="mb-4">{{ m.bio }}</p>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="label">Email</div><div class="mb-3">{{ m.email }}</div>
+        <div class="label">No. HP</div><div class="mb-3">{{ m.hp }}</div>
+        <div class="label">Alamat</div><div>{{ m.alamat }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="label mb-1">Keahlian</div>
+        <div class="mb-3">{% for s in m.skills %}<span class="badge text-bg-light border me-1">{{ s }}</span>{% endfor %}</div>
+        <div class="label mb-1">Hobi</div>
+        <div>{% for h in m.hobi %}<span class="badge text-bg-light border me-1">{{ h }}</span>{% endfor %}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
